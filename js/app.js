@@ -256,6 +256,14 @@
 
     renderProfile();
     renderMeta();
+
+    var cta = $('#empty-cta');
+    if (cta) {
+      var c = data.contacts || {};
+      cta.href = c.telegram ? 'https://t.me/' + c.telegram : '#contacts';
+      cta.textContent = c.telegram ? 'Написать в Telegram' : 'Контакты';
+      if (c.telegram) { cta.target = '_blank'; cta.rel = 'noopener'; }
+    }
     paint($('#grid-works'), state.works, $('#void-works'), $('#featured'));
     paint($('#grid-sold'), state.sold, $('#void-sold'));
     route();
@@ -272,14 +280,6 @@
     }
   }, { passive: true });
 
-  var cta = $('#empty-cta');
-  if (cta) {
-    var c = (state.data && state.data.contacts) || {};
-    cta.href = c.telegram ? 'https://t.me/' + c.telegram : '#contacts';
-    cta.textContent = c.telegram ? 'Написать в Telegram' : 'Контакты';
-    cta.target = '_blank';
-    cta.rel = 'noopener';
-  }
 
   var burger = $('#burger'), nav = $('#nav');
   if (burger && nav) {

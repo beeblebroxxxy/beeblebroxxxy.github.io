@@ -13,6 +13,7 @@
 </head>
 <body>
 
+<div class="progress" id="progress" aria-hidden="true"></div>
 <header class="head" id="head">
   <div class="head__in">
     <a class="brand" href="#works">библ</a>
@@ -49,7 +50,12 @@
     </section>
     <div id="featured" class="featured-wrap" hidden></div>
     <div class="grid" id="grid-works" aria-live="polite"></div>
-    <p class="void" id="void-works" hidden>Работы скоро появятся</p>
+    <div class="empty" id="void-works" hidden>
+      <span class="empty__orn" aria-hidden="true"></span>
+      <p class="empty__title">Работы скоро появятся</p>
+      <p class="empty__text">Пока можно написать мне — о работе, заказе или просто так.</p>
+      <a class="empty__cta" id="empty-cta" href="#contacts">Написать в Telegram</a>
+    </div>
   </section>
 
   <!-- ПРОДАННЫЕ -->

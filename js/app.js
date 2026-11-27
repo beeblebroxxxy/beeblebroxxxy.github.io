@@ -263,9 +263,23 @@
 
   window.addEventListener('hashchange', route);
 
+  var progress = $('#progress');
   window.addEventListener('scroll', function () {
     $('#head').classList.toggle('is-scrolled', window.scrollY > 8);
+    if (progress) {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.transform = 'scaleX(' + (h > 0 ? Math.min(window.scrollY / h, 1) : 0) + ')';
+    }
   }, { passive: true });
+
+  var cta = $('#empty-cta');
+  if (cta) {
+    var c = (state.data && state.data.contacts) || {};
+    cta.href = c.telegram ? 'https://t.me/' + c.telegram : '#contacts';
+    cta.textContent = c.telegram ? 'Написать в Telegram' : 'Контакты';
+    cta.target = '_blank';
+    cta.rel = 'noopener';
+  }
 
   var burger = $('#burger'), nav = $('#nav');
   if (burger && nav) {

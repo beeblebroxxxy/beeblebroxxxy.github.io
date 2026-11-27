@@ -213,6 +213,29 @@ button{font:inherit;color:inherit}
 .card--sold .card__title{color:#b6c0d0}
 .card--sold .card__price{color:var(--ink-faint)}
 
+/* полоса прокрутки */
+.progress{
+  position:fixed;top:0;left:0;right:0;height:1px;z-index:60;
+  background:var(--accent);transform-origin:0 50%;transform:scaleX(0);
+  transition:transform .1s linear;opacity:.75;
+}
+
+/* пустое состояние */
+.empty{
+  margin:clamp(40px,7vw,96px) auto;text-align:center;max-width:520px;
+  padding:clamp(36px,5vw,64px) 24px;border:1px solid var(--line-soft);
+  background:linear-gradient(180deg,rgba(11,18,32,.55),rgba(7,11,18,0));
+}
+.empty__orn{display:block;width:5px;height:5px;margin:0 auto 26px;background:var(--accent);transform:rotate(45deg)}
+.empty__title{margin:0 0 12px;font:400 clamp(24px,2.4vw,32px)/1.25 'Cormorant',Georgia,serif;color:var(--ink)}
+.empty__text{margin:0 0 28px;font:italic 400 17px/1.6 'Cormorant',Georgia,serif;color:var(--ink-faint)}
+.empty__cta{
+  display:inline-block;padding:15px 26px;border:1px solid var(--line-strong);
+  font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);
+  transition:background .3s,border-color .3s,color .3s;
+}
+.empty__cta:hover{background:var(--accent-dim);border-color:var(--accent);color:#fff}
+
 .void{
   margin:clamp(50px,9vw,110px) 0;text-align:center;
   font:italic 400 18px/1.4 'Cormorant',Georgia,serif;color:var(--ink-faint);letter-spacing:.06em;

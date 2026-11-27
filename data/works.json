@@ -32,5 +32,17 @@
     "status": "",
     "inn": ""
   },
-  "works": []
+  "works": [
+    {
+      "id": "test",
+      "title": "Проверка",
+      "year": "2026",
+      "price": "1000",
+      "technique": "тест",
+      "size": "10 × 10 см",
+      "desc": "",
+      "sold": false,
+      "img": "images/_test.jpg"
+    }
+  ]
 }

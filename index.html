@@ -31,24 +31,37 @@
 <main>
 
   <!-- РАБОТЫ -->
-  <section class="view" id="view-works" data-view="works">
-    <div class="lede">
-      <p class="lede__kicker">Художница</p>
-      <h1 class="lede__title" id="bio-title">библ</h1>
-      <div class="orn"><span></span><i>◆</i><span></span></div>
-      <p class="lede__text" id="bio-lede"></p>
-      <p class="lede__meta" id="lede-meta"></p>
-    </div>
-    <section class="intro" id="intro">
-      <figure class="intro__photo" id="intro-photo"></figure>
-      <div class="intro__body">
-        <p class="intro__kicker">О художнице</p>
-        <p class="intro__text" id="intro-text"></p>
-        <dl class="intro__facts" id="intro-facts"></dl>
-        <a class="intro__more" href="#contacts">Контакты и заказ</a>
+  <section class="view view--works" id="view-works" data-view="works">
+    <div class="hero" id="hero">
+      <div class="hero__media" id="hero-media" aria-hidden="true"></div>
+      <div class="hero__shade" aria-hidden="true"></div>
+      <button class="hero__hit" id="hero-hit" aria-label="Открыть работу"></button>
+      <div class="hero__body">
+        <p class="hero__kicker">Художница · Москва</p>
+        <h1 class="hero__name" id="bio-title">библ</h1>
+        <p class="hero__lede" id="bio-lede"></p>
       </div>
-    </section>
-    <div id="featured" class="featured-wrap" hidden></div>
+      <span class="hero__rail" id="hero-rail">Работы · 2024 — 2026</span>
+    </div>
+
+    <div class="sect sect--first">
+      <span class="sect__mark" aria-hidden="true">✕</span>
+      <span class="sect__label">О художнице</span>
+    </div>
+    <div class="about2" id="about2">
+      <div class="about2__text">
+        <p class="about2__lead" id="intro-text"></p>
+        <dl class="strip" id="intro-facts"></dl>
+      </div>
+      <figure class="about2__photo" id="intro-photo"></figure>
+    </div>
+
+    <div class="sect">
+      <span class="sect__mark" aria-hidden="true">✕</span>
+      <span class="sect__label">Работы</span>
+      <span class="sect__meta" id="lede-meta"></span>
+    </div>
+
     <div class="grid" id="grid-works" aria-live="polite"></div>
     <div class="empty" id="void-works" hidden>
       <span class="empty__orn" aria-hidden="true"></span>

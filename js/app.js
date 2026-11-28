@@ -69,38 +69,33 @@
       '</button>';
   }
 
-  function paint(grid, list, voidEl, featuredEl) {
-    var offset = 0;
-
-    if (featuredEl) {
-      if (list.length > 1) {
-        var f = list[0];
-        featuredEl.innerHTML = '' +
-          '<button class="featured" data-i="0" aria-label="Открыть работу: ' + esc(f.title) + '">' +
-            '<img src="' + esc(f.img) + '" alt="' + esc(f.title) + '">' +
-            '<span class="featured__cap">' +
-              '<span class="card__num">' + roman(1) + '</span>' +
-              '<span class="featured__title">' + esc(f.title) + '</span>' +
-              '<span class="card__meta" style="display:block;margin-top:10px">' + esc(meta(f)) + '</span>' +
-              '<span class="featured__price">' + esc(money(f.price)) + '</span>' +
-            '</span>' +
-          '</button>';
-        featuredEl.hidden = false;
-        featuredEl.querySelector('.featured').addEventListener('click', function () {
-          openLightbox(list, 0);
-        });
-        offset = 1;
-      } else {
-        featuredEl.innerHTML = '';
-        featuredEl.hidden = true;
-      }
-    }
-
-    grid.innerHTML = list.slice(offset).map(function (w, k) { return cardHTML(w, offset + k); }).join('');
+  function paint(grid, list, voidEl, offset, source) {
+    offset = offset || 0;
+    source = source || list;
+    grid.innerHTML = list.map(function (w, k) { return cardHTML(w, offset + k); }).join('');
     if (voidEl) voidEl.hidden = list.length > 0;
     $$('.card', grid).forEach(function (btn) {
-      btn.addEventListener('click', function () { openLightbox(list, Number(btn.dataset.i)); });
+      btn.addEventListener('click', function () { openLightbox(source, Number(btn.dataset.i)); });
     });
+  }
+
+  /* ---------- главная работа во всю ширину ---------- */
+  function renderHero() {
+    var media = $('#hero-media');
+    var hit = $('#hero-hit');
+    var rail = $('#hero-rail');
+    if (!media || !hit) return;
+
+    if (state.works.length) {
+      media.style.backgroundImage = "url('" + state.works[0].img + "')";
+      media.classList.add('is-filled');
+      hit.hidden = false;
+      hit.addEventListener('click', function () { openLightbox(state.works, 0); });
+    } else {
+      media.classList.remove('is-filled');
+      hit.hidden = true;
+    }
+    if (rail && state.works.length) rail.textContent = 'Работы · ' + (state.works[0].year || '');
   }
 
   /* ---------- био и контакты ---------- */
@@ -264,8 +259,9 @@
       cta.textContent = c.telegram ? 'Написать в Telegram' : 'Контакты';
       if (c.telegram) { cta.target = '_blank'; cta.rel = 'noopener'; }
     }
-    paint($('#grid-works'), state.works, $('#void-works'), $('#featured'));
-    paint($('#grid-sold'), state.sold, $('#void-sold'));
+    renderHero();
+    paint($('#grid-works'), state.works.slice(1), $('#void-works'), 1, state.works);
+    paint($('#grid-sold'), state.sold, $('#void-sold'), 0, state.sold);
     route();
   });
 

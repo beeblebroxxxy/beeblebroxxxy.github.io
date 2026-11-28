@@ -357,3 +357,85 @@ button{font:inherit;color:inherit}
 .foot__doc{color:var(--ink-faint);border-bottom:1px solid transparent;transition:color .25s,border-color .25s}
 .foot__doc:hover{color:var(--accent);border-bottom-color:var(--accent)}
 @media (max-width:620px){.docs__row{grid-template-columns:1fr;gap:2px}}
+
+/* ---------- редакционный герой ---------- */
+.view--works{padding-top:0}
+.hero{
+  position:relative;display:flex;align-items:flex-end;
+  margin:0 calc(50% - 50vw);width:100vw;
+  height:min(88vh,880px);overflow:hidden;
+  background:linear-gradient(155deg,#0b1826 0%,#070d14 60%,#05080c 100%);
+}
+.hero__media{
+  position:absolute;inset:0;background-size:cover;background-position:center 42%;
+  opacity:0;transform:scale(1.02);transition:opacity 1s ease, transform 1.4s ease;
+}
+.hero__media.is-filled{opacity:1;transform:none}
+.hero__shade{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(7,11,18,.05) 0%,rgba(7,11,18,.45) 52%,rgba(7,11,18,.97) 100%);
+}
+.hero__hit{position:absolute;inset:0;z-index:1;border:0;background:none;cursor:zoom-in}
+.hero__body{
+  position:relative;z-index:2;width:100%;max-width:var(--max);margin:0 auto;
+  padding:0 var(--pad) clamp(26px,3.4vw,46px);
+}
+.hero__kicker{
+  margin:0 0 10px;font-size:10.5px;letter-spacing:.5em;text-transform:uppercase;color:var(--accent);
+}
+.hero__name{
+  margin:0 0 .08em;font:300 clamp(76px,13.5vw,196px)/.84 'Cormorant',Georgia,serif;
+  letter-spacing:.01em;color:var(--ink);
+}
+.hero__lede{margin:0;font:italic 400 clamp(16px,1.6vw,22px)/1.45 'Cormorant',Georgia,serif;color:var(--ink-dim)}
+.hero__rail{
+  position:absolute;right:16px;top:110px;z-index:2;
+  writing-mode:vertical-rl;font-size:9.5px;letter-spacing:.42em;text-transform:uppercase;
+  color:var(--ink-faint);
+}
+
+/* ---------- названия разделов ---------- */
+.sect{
+  display:flex;align-items:baseline;gap:14px;
+  margin:clamp(34px,4.4vw,64px) 0 0;padding:0 0 14px;
+  border-bottom:1px solid var(--line);
+}
+.sect--first{margin-top:clamp(24px,3.4vw,48px)}
+.sect__mark{font-size:10px;color:var(--accent)}
+.sect__label{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent)}
+.sect__meta{margin-left:auto;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-faint)}
+
+/* ---------- о художнице ---------- */
+.about2{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,330px);
+  gap:clamp(26px,6vw,96px);align-items:start;
+  padding:clamp(28px,3.6vw,52px) 0 clamp(8px,2vw,20px);
+}
+.about2__lead{
+  margin:0 0 clamp(22px,3vw,38px);font:italic 400 clamp(18px,1.8vw,24px)/1.6 'Cormorant',Georgia,serif;
+  color:var(--ink-dim);white-space:pre-line;max-width:56ch;
+}
+.about2__photo{
+  margin:0;aspect-ratio:4/5;border-radius:50% / 46%;overflow:hidden;
+  background:var(--panel);box-shadow:0 0 0 1px var(--line),0 40px 80px -50px #000;
+}
+.about2__photo img{
+  width:100%;height:100%;object-fit:cover;
+  filter:grayscale(.5) contrast(1.05) brightness(.95) saturate(.85);
+}
+.about2__photo[hidden]{display:none}
+.strip{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,28px);
+  margin:0;padding-top:18px;border-top:1px solid var(--line-soft);
+}
+.strip div{min-width:0}
+.strip dt{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:6px}
+.strip dd{margin:0;font:400 clamp(15px,1.3vw,19px)/1.35 'Cormorant',Georgia,serif;color:var(--ink)}
+
+@media (max-width:820px){
+  .about2{grid-template-columns:1fr}
+  .about2__photo{max-width:280px;order:-1}
+  .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{height:min(78vh,620px)}
+  .hero__rail{display:none}
+}

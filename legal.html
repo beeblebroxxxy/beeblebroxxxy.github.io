@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>библ — информация для покупателя</title>
+<meta name="description" content="Сведения о продавце, оплате, доставке и возврате работ.">
+<meta name="theme-color" content="#070b12">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="head" id="head">
+  <div class="head__in">
+    <a class="brand" href="index.html#works">библ</a>
+    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span>
+    </button>
+    <nav class="nav" id="nav" aria-label="Разделы">
+      <a href="index.html#works">Работы</a>
+      <a href="index.html#sold">Проданные</a>
+      <a href="index.html#contacts">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="view">
+    <div class="lede lede--small">
+      <p class="lede__kicker">Покупателю</p>
+      <h1 class="lede__title">Информация</h1>
+      <div class="orn"><span></span><i>◆</i><span></span></div>
+    </div>
+    <div class="hero-rule"></div>
+
+    <div class="docs">
+      <section class="docs__block">
+        <h2 class="docs__h">Продавец</h2>
+        <dl class="docs__list" id="seller"></dl>
+      </section>
+
+      <section class="docs__block">
+        <h2 class="docs__h">Работы</h2>
+        <p>Все работы — авторские оригиналы. Техника, размер и год указаны в карточке каждой работы.
+          Оттенки на экране могут незначительно отличаться от оригинала.</p>
+        <p>Цена указана за работу без оформления и доставки, если в карточке не сказано иное.</p>
+      </section>
+
+      <section class="docs__block">
+        <h2 class="docs__h">Оплата</h2>
+        <p>Заказ и покупка — в переписке в Telegram. Порядок и способ оплаты согласуются там же.
+          Чек формируется в приложении «Мой налог» и направляется покупателю после оплаты.</p>
+      </section>
+
+      <section class="docs__block">
+        <h2 class="docs__h">Доставка</h2>
+        <p>Отправка по Москве и по России. Способ упаковки, перевозчик, стоимость и сроки
+          согласуются при заказе. Работа передаётся в жёсткой упаковке, обеспечивающей сохранность
+          поверхности.</p>
+      </section>
+
+      <section class="docs__block">
+        <h2 class="docs__h">Возврат</h2>
+        <p>Покупатель вправе отказаться от работы в течение 7 дней после получения, если работа
+          не изготавливалась по индивидуальному заказу (ст. 26.1 Закона «О защите прав потребителей»).
+          Обратная пересылка — за счёт покупателя. Работа принимается обратно в сохранном виде.</p>
+        <p>Работы, написанные по индивидуальному заказу, возврату не подлежат.</p>
+      </section>
+
+      <section class="docs__block">
+        <h2 class="docs__h">Персональные данные</h2>
+        <p>Сайт не собирает персональные данные посетителей: нет форм, регистрации, счётчиков
+          и файлов cookie. Переписка ведётся в Telegram и регулируется правилами этого сервиса.
+          Данные, которые покупатель сообщает при заказе (имя, адрес доставки), используются
+          исключительно для исполнения заказа.</p>
+      </section>
+
+      <section class="docs__block">
+        <h2 class="docs__h">Права на изображения</h2>
+        <p>Все изображения работ принадлежат автору. Копирование и использование в коммерческих
+          целях без согласия автора не допускается.</p>
+      </section>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot__in">
+    <span id="legal-line"></span>
+    <span class="foot__links" id="foot-links"></span>
+    <span class="foot__copy">© <span id="year"></span> библ</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  fetch('data/works.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .catch(function () { return {}; })
+    .then(function (d) {
+      var l = (d && d.legal) || {};
+      var c = (d && d.contacts) || {};
+      var b = (d && d.bio) || {};
+
+      var rows = [];
+      if (b.name) rows.push(['Автор', b.name]);
+      if (l.name) rows.push(['ФИО', l.name]);
+      if (l.status) rows.push(['Статус', l.status]);
+      if (l.inn) rows.push(['ИНН', l.inn]);
+      if (c.telegram) rows.push(['Связь', 'Telegram @' + c.telegram]);
+      document.getElementById('seller').innerHTML = rows.map(function (r) {
+        return '<div class="docs__row"><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
+      }).join('');
+
+      var legal = [];
+      if (l.name) legal.push(esc(l.name));
+      if (l.status) legal.push(esc(l.status));
+      if (l.inn) legal.push('ИНН ' + esc(l.inn));
+      document.getElementById('legal-line').innerHTML = legal.join(' · ');
+
+      var links = [];
+      if (c.telegram) links.push(['https://t.me/' + c.telegram, 'Telegram']);
+      if (c.channel) links.push(['https://t.me/' + c.channel, 'Канал']);
+      document.getElementById('foot-links').innerHTML = links.map(function (x) {
+        return '<a href="' + esc(x[0]) + '" target="_blank" rel="noopener">' + esc(x[1]) + '</a>';
+      }).join('');
+      document.getElementById('year').textContent = new Date().getFullYear();
+    });
+
+  var burger = document.getElementById('burger'), nav = document.getElementById('nav');
+  burger.addEventListener('click', function () {
+    var open = nav.classList.toggle('is-open');
+    burger.classList.toggle('is-open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  window.addEventListener('scroll', function () {
+    document.getElementById('head').classList.toggle('is-scrolled', window.scrollY > 8);
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>

@@ -325,6 +325,7 @@ button{font:inherit;color:inherit}
   .lb__img{max-height:calc(100vh - 270px)}
 }
 @media (max-width:620px){
+  .head{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg)}
   .burger{display:block}
   .nav{
     position:fixed;inset:var(--head-h) 0 0;z-index:55;flex-direction:column;

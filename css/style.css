@@ -364,7 +364,7 @@ button{font:inherit;color:inherit}
 .hero{
   position:relative;display:flex;align-items:flex-end;
   margin:0 calc(50% - 50vw);width:100vw;
-  height:min(88vh,880px);overflow:hidden;
+  height:min(78vh,760px);overflow:hidden;
   background:linear-gradient(155deg,#0b1826 0%,#070d14 60%,#05080c 100%);
 }
 .hero__media{
@@ -394,6 +394,14 @@ button{font:inherit;color:inherit}
   writing-mode:vertical-rl;font-size:9.5px;letter-spacing:.42em;text-transform:uppercase;
   color:var(--ink-faint);
 }
+
+/* герой без работ — компактный */
+.hero.is-empty{
+  height:auto;align-items:flex-start;
+  padding:clamp(54px,7vw,104px) 0 clamp(34px,4vw,56px);
+}
+.hero.is-empty .hero__shade{display:none}
+.hero.is-empty .hero__name{font-size:clamp(64px,11vw,150px)}
 
 /* ---------- названия разделов ---------- */
 .sect{
@@ -439,4 +447,9 @@ button{font:inherit;color:inherit}
   .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hero{height:min(78vh,620px)}
   .hero__rail{display:none}
+}
+
+.docs__warn{
+  margin:18px 0 0;padding:14px 16px;border:1px solid rgba(255,160,120,.28);
+  background:rgba(255,140,90,.05);color:#e8b9a0;font-size:13.5px;line-height:1.6;
 }

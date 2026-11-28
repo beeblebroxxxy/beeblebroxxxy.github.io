@@ -86,13 +86,16 @@
     var rail = $('#hero-rail');
     if (!media || !hit) return;
 
+    var hero = document.getElementById('hero');
     if (state.works.length) {
       media.style.backgroundImage = "url('" + state.works[0].img + "')";
       media.classList.add('is-filled');
+      hero.classList.remove('is-empty');
       hit.hidden = false;
       hit.addEventListener('click', function () { openLightbox(state.works, 0); });
     } else {
       media.classList.remove('is-filled');
+      hero.classList.add('is-empty');
       hit.hidden = true;
     }
     if (rail && state.works.length) rail.textContent = 'Работы · ' + (state.works[0].year || '');

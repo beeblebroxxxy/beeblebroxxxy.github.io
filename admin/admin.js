@@ -34,6 +34,19 @@
     for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
     return new TextDecoder().decode(bytes);
   }
+  function humanError(e) {
+    var st = e && e.status;
+    if (st === 401) {
+      return 'Токен недействителен или был перевыпущен. Создайте новый и вставьте его заново.';
+    }
+    if (st === 403) {
+      return 'Токену не хватает права на запись. Откройте токен на GitHub → Edit и проверьте: ' +
+             'Repository access = Only select repositories (выбран beeblebroxxxy.github.io) и ' +
+             'Repository permissions → Contents = Read and write. Затем Save и вставьте токен заново.';
+    }
+    return (e && e.message) || 'Не удалось связаться с GitHub.';
+  }
+
   function msg(el, text, isErr) {
     el.textContent = text || '';
     el.classList.toggle('msg--err', !!isErr);
@@ -286,7 +299,7 @@
         msg($('#works-msg'), 'Сохранено. Сайт обновится в течение минуты.');
       })
       .catch(function (e) {
-        msg($('#form-msg'), e.message, true);
+        msg($('#form-msg'), humanError(e), true);
       })
       .then(function () { btn.disabled = false; });
   }
@@ -375,7 +388,7 @@
         return saveData('профиль');
       })
       .then(function () { msg($('#profile-msg'), 'Сохранено.'); })
-      .catch(function (e) { msg($('#profile-msg'), e.message, true); })
+      .catch(function (e) { msg($('#profile-msg'), humanError(e), true); })
       .then(function () { btn.disabled = false; });
   }
 
@@ -390,7 +403,7 @@
       msg($('#works-msg'), '');
       $('#token-clear').hidden = false;
     }).catch(function (e) {
-      msg($('#token-msg'), e.status === 401 ? 'Токен не подошёл. Создайте новый.' : e.message, true);
+      msg($('#token-msg'), humanError(e), true);
       showPanel('token');
     });
   }

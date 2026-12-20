@@ -379,13 +379,10 @@ button{font:inherit;color:inherit}
 .frontispiece{
   position:relative;isolation:isolate;display:grid;grid-template-columns:1.04fr 1fr;
   align-items:center;gap:6%;padding:clamp(32px,4.4vw,70px) 7%;
-  background:radial-gradient(ellipse at 68% 20%,#34424e 0%,#202e3a 43%,#17222e 82%);
+  background:#122130 url('../images/moscow-engraving.webp') center / 100% 100% no-repeat;
+  padding-bottom:clamp(115px,12vw,180px);
   border:1px solid #676d6e;box-shadow:inset 0 0 0 6px #19242e,inset 0 0 0 7px #555e64;
 }
-.frontispiece::before,.frontispiece::after{
-  content:"✧";position:absolute;color:#a6a8a2;font-size:21px;line-height:1;
-}
-.frontispiece::before{left:15px;top:14px}.frontispiece::after{right:15px;bottom:14px}
 .frontispiece__title{text-align:center}
 .frontispiece h1{font:400 clamp(56px,6.6vw,99px)/.93 'Cormorant',Georgia,serif;letter-spacing:-.035em;margin:0}
 .frontispiece h1 em{display:block;font-size:1.48em;font-weight:400;color:#ddd5c5;line-height:.96}
@@ -416,7 +413,7 @@ button{font:inherit;color:inherit}
 .docs__h{font-size:34px}
 :focus-visible{outline:2px solid #e4dac7;outline-offset:3px}
 @media(max-width:680px){
-  .frontispiece{grid-template-columns:1fr;gap:24px;padding:32px 20px 26px}
+  .frontispiece{grid-template-columns:1fr;gap:20px;padding:42px 24px 96px;background-size:auto 100%}
   .frontispiece h1{font-size:50px}
   .frontispiece h1 em{display:inline;font-size:1.2em}
   .fleur{margin:12px auto;font-size:23px}
@@ -425,3 +422,7 @@ button{font:inherit;color:inherit}
   .biography{grid-template-columns:1fr;gap:20px}
   .nav:not(.is-open){visibility:hidden}
 }
+.frontispiece .catalog-link{
+  padding:8px 18px;background:#142332;border:1px solid #939894;
+}
+.frontispiece .catalog-link:hover{background:#243643}

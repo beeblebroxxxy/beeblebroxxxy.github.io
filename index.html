@@ -32,34 +32,24 @@
 
   <!-- РАБОТЫ -->
   <section class="view view--works" id="view-works" data-view="works">
-    <div class="hero" id="hero">
-      <div class="hero__media" id="hero-media" aria-hidden="true"></div>
-      <div class="hero__shade" aria-hidden="true"></div>
-      <button class="hero__hit" id="hero-hit" aria-label="Открыть работу"></button>
-      <div class="hero__body">
-        <p class="hero__kicker">Художница · Москва</p>
-        <h1 class="hero__name" id="bio-title">библ</h1>
-        <p class="hero__lede" id="bio-lede"></p>
+    <div class="frontispiece">
+      <div class="frontispiece__title">
+        <h1>Галерея <em id="bio-title">библ</em></h1>
+        <div class="fleur" aria-hidden="true">❦</div>
+        <p id="bio-lede"></p>
+        <a class="catalog-link" href="#catalog">К работам <span aria-hidden="true">↓</span></a>
       </div>
-      <span class="hero__rail" id="hero-rail">Работы · 2024 — 2026</span>
+      <figure class="portrait" id="intro-photo"></figure>
     </div>
 
-    <div class="sect sect--first">
-      <span class="sect__mark" aria-hidden="true">✕</span>
-      <span class="sect__label">О художнице</span>
-    </div>
-    <div class="about2" id="about2">
-      <div class="about2__text">
-        <p class="about2__lead" id="intro-text"></p>
-        <dl class="strip" id="intro-facts"></dl>
-      </div>
-      <figure class="about2__photo" id="intro-photo"></figure>
-    </div>
+    <section class="biography">
+      <h2>О художнице</h2>
+      <div><p id="intro-text"></p><dl class="strip" id="intro-facts"></dl></div>
+    </section>
 
-    <div class="sect">
-      <span class="sect__mark" aria-hidden="true">✕</span>
-      <span class="sect__label">Работы</span>
-      <span class="sect__meta" id="lede-meta"></span>
+    <div class="catalog-title" id="catalog">
+      <h2>Работы</h2>
+      <span id="lede-meta"></span>
     </div>
 
     <div class="grid" id="grid-works" aria-live="polite"></div>

@@ -76,28 +76,6 @@
     });
   }
 
-  /* ---------- главная работа во всю ширину ---------- */
-  function renderHero() {
-    var media = $('#hero-media');
-    var hit = $('#hero-hit');
-    var rail = $('#hero-rail');
-    if (!media || !hit) return;
-
-    var hero = document.getElementById('hero');
-    if (state.works.length) {
-      media.style.backgroundImage = "url('" + state.works[0].img + "')";
-      media.classList.add('is-filled');
-      hero.classList.remove('is-empty');
-      hit.hidden = false;
-      hit.addEventListener('click', function () { openLightbox(state.works, 0); });
-    } else {
-      media.classList.remove('is-filled');
-      hero.classList.add('is-empty');
-      hit.hidden = true;
-    }
-    if (rail && state.works.length) rail.textContent = 'Работы · ' + (state.works[0].year || '');
-  }
-
   /* ---------- био и контакты ---------- */
   function renderProfile() {
     var b = state.data.bio || {};
@@ -198,6 +176,10 @@
     $$('[data-nav]').forEach(function (a) {
       a.classList.toggle('is-active', a.dataset.nav === name);
     });
+    if (location.hash === '#catalog') {
+      $('#catalog').scrollIntoView();
+      return;
+    }
     window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
   }
 
@@ -259,7 +241,6 @@
       cta.textContent = c.telegram ? 'Написать в Telegram' : 'Контакты';
       if (c.telegram) { cta.target = '_blank'; cta.rel = 'noopener'; }
     }
-    renderHero();
     paint($('#grid-works'), state.works, $('#void-works'));
     paint($('#grid-sold'), state.sold, $('#void-sold'), 0, state.sold);
     route();

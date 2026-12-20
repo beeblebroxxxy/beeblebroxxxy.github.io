@@ -44,9 +44,6 @@
       .then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.json();
-      })
-      .catch(function () {
-        return { bio: {}, contacts: {}, legal: {}, works: [] };
       });
   }
 
@@ -263,9 +260,16 @@
       if (c.telegram) { cta.target = '_blank'; cta.rel = 'noopener'; }
     }
     renderHero();
-    paint($('#grid-works'), state.works.slice(1), $('#void-works'), 1, state.works);
+    paint($('#grid-works'), state.works, $('#void-works'));
     paint($('#grid-sold'), state.sold, $('#void-sold'), 0, state.sold);
     route();
+  }).catch(function () {
+    route();
+    var message = document.createElement('p');
+    message.setAttribute('role', 'alert');
+    message.className = 'void';
+    message.textContent = 'Не удалось загрузить каталог. Обновите страницу, чтобы повторить.';
+    document.querySelector('main').prepend(message);
   });
 
   window.addEventListener('hashchange', route);

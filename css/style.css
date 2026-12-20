@@ -375,24 +375,24 @@ button{font:inherit;color:inherit}
 .head,.head.is-scrolled{background:#101821;border-bottom:1px solid var(--line-soft)}
 .brand{font-style:italic;font-size:36px;letter-spacing:-.04em}
 .nav a{letter-spacing:.13em}
-.view--works{padding-top:clamp(18px,2.4vw,36px)}
+.view--works{padding-top:0}
 .frontispiece{
-  position:relative;isolation:isolate;display:grid;grid-template-columns:1.04fr 1fr;
-  align-items:center;gap:6%;padding:clamp(32px,4.4vw,70px) 7%;
-  background:#122130 url('../images/moscow-engraving.webp') center / 100% 100% no-repeat;
-  padding-bottom:clamp(115px,12vw,180px);
-  border:1px solid #676d6e;box-shadow:inset 0 0 0 6px #19242e,inset 0 0 0 7px #555e64;
+  display:grid;grid-template-columns:1.2fr 1fr;align-items:center;
+  gap:clamp(28px,6vw,90px);padding:clamp(32px,4vw,60px) 5%;
+  border-bottom:1px solid var(--line-soft);
 }
-.frontispiece__title{text-align:center}
-.frontispiece h1{font:400 clamp(56px,6.6vw,99px)/.93 'Cormorant',Georgia,serif;letter-spacing:-.035em;margin:0}
-.frontispiece h1 em{display:block;font-size:1.48em;font-weight:400;color:#ddd5c5;line-height:.96}
-.fleur{display:flex;align-items:center;justify-content:center;gap:13px;font:30px/1 Georgia,serif;color:#b5b4aa;margin:22px auto 16px}
-.fleur::before,.fleur::after{content:"";height:1px;width:47px;background:#777e80}
-.frontispiece__title p{margin:0 auto 24px;max-width:27ch;color:#d1d2ce;font:italic 400 clamp(20px,2vw,29px)/1.2 'Cormorant',serif}
-.catalog-link{display:inline-flex;align-items:center;gap:24px;padding:9px 0;border-bottom:1px solid #a7aaa7;font-size:13px}
-.catalog-link:hover{color:white;border-color:white}
-.portrait{margin:0 auto;width:min(100%,380px);padding:8px;border:3px double #b2b1a6;border-radius:49% 49% 2px 2px;background:#172129;box-shadow:0 12px 30px #080f1666}
-.portrait img{width:100%;aspect-ratio:4/4.7;object-fit:cover;object-position:center 36%;border-radius:49% 49% 0 0}
+.frontispiece h1{
+  margin:0;font:400 clamp(88px,12vw,176px)/1 'Cormorant',Georgia,serif;
+  letter-spacing:-.05em;overflow-wrap:anywhere;
+}
+.frontispiece__title p{
+  margin:20px 0 30px;max-width:31ch;
+  font:400 clamp(18px,1.8vw,25px)/1.45 'Golos',sans-serif;color:var(--ink-dim);
+}
+.catalog-link{display:inline-flex;align-items:center;gap:22px;padding:8px 0;border-bottom:1px solid var(--line-strong);font-size:14px}
+.catalog-link:hover{border-color:var(--ink)}
+.portrait{width:min(100%,390px);margin:0;justify-self:end}
+.portrait img{width:100%;height:auto}
 .frontispiece:has(.portrait[hidden]){grid-template-columns:1fr}
 .biography{display:grid;grid-template-columns:1fr 2fr;gap:6%;padding:clamp(46px,6vw,90px) 0}
 .biography h2,.catalog-title h2{margin:0;font:400 clamp(38px,4.4vw,68px)/1 'Cormorant',serif;letter-spacing:-.035em}
@@ -401,28 +401,23 @@ button{font:inherit;color:inherit}
 .strip div{border-top:1px solid var(--line-soft);padding-top:10px}
 .strip dt,#lede-meta{font-size:11px;letter-spacing:.09em;color:var(--ink-faint)}
 .strip dd{margin:5px 0 0;font:21px/1.2 'Cormorant',serif}
-.catalog-title{display:flex;align-items:baseline;justify-content:space-between;border-block:3px double var(--line);padding:20px 0;margin-bottom:32px;scroll-margin-top:95px}
+.catalog-title{display:flex;align-items:baseline;justify-content:space-between;border-block:1px solid var(--line-soft);padding:20px 0;margin-bottom:32px;scroll-margin-top:95px}
 .card__frame{padding:10px;border:1px solid var(--line);background:#26333d}
 .card__title{font-size:32px}.card__num{float:right}
 .empty{max-width:none;margin:0;padding:40px 18px;border:0;background:var(--panel)}
-.lede--small{padding:32px 16px;border-block:3px double var(--line)}
+.lede--small{padding:32px 16px;border-block:1px solid var(--line-soft)}
 .lede--small .lede__title{font-style:italic;letter-spacing:-.025em}
-.about__photo{padding:10px;border:3px double var(--line-strong)}
+.about__photo{box-shadow:none;background:none}
+.about__photo img{filter:none}
 .about__text{margin-top:20px}
 .docs__block{scroll-margin-top:90px}
 .docs__h{font-size:34px}
 :focus-visible{outline:2px solid #e4dac7;outline-offset:3px}
 @media(max-width:680px){
-  .frontispiece{grid-template-columns:1fr;gap:20px;padding:42px 24px 96px;background-size:auto 100%}
-  .frontispiece h1{font-size:50px}
-  .frontispiece h1 em{display:inline;font-size:1.2em}
-  .fleur{margin:12px auto;font-size:23px}
-  .frontispiece__title p{margin-bottom:8px}
-  .portrait{width:min(80%,275px);padding:5px}
+  .frontispiece{grid-template-columns:1fr;gap:24px;padding:22px 0 30px}
+  .frontispiece h1{font-size:84px}
+  .frontispiece__title p{margin:8px 0 12px}
+  .portrait{width:86%}
   .biography{grid-template-columns:1fr;gap:20px}
   .nav:not(.is-open){visibility:hidden}
 }
-.frontispiece .catalog-link{
-  padding:8px 18px;background:#142332;border:1px solid #939894;
-}
-.frontispiece .catalog-link:hover{background:#243643}
